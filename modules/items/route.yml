@@ -1,0 +1,35 @@
+functions:
+  create_item:
+    handler: modules/items/controller.create_item
+    events:
+      - httpApi:
+          path: /items
+          method: post
+
+  get_item:
+    handler: modules/items/controller.get_item
+    events:
+      - httpApi:
+          path: /items/{id}
+          method: get
+  
+  get_items:
+    handler: modules/items/controller.get_items
+    events:
+      - httpApi:
+          path: /items
+          method: get
+
+  update_item:
+    handler: modules/items/controller.update_item
+    events:
+      - httpApi:
+          path: /items/{id}
+          method: put
+
+  delete_item:
+    handler: modules/items/controller.delete_item
+    events:
+      - httpApi:
+          path: /items/{id}
+          method: delete

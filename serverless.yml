@@ -1,0 +1,31 @@
+# "org" ensures this Service is used with the correct Serverless Framework Access Key.
+org: <org-name>
+# "app" enables Serverless Framework Dashboard features and sharing them with other Services.
+app: items
+# "service" is the name of this project. This will also be added to your AWS resource names.
+service: my-serverless-project-1
+
+provider:
+  name: aws
+  runtime: python3.12
+  environment:
+    DYNAMODB_TABLE: http-crud-tutorial-items
+  apiGateway:
+    endpointType: PRIVATE
+  iamRoleStatements:
+    - Effect: Allow
+      Action:
+        - dynamodb:PutItem
+        - dynamodb:GetItem
+        - dynamodb:Scan
+        - dynamodb:Query
+        - dynamodb:UpdateItem
+        - dynamodb:DeleteItem
+      Resource: <db-arn>
+
+
+functions: ${file(modules/items/route.yml):functions}
+
+plugins:
+  - serverless-offline
+  - serverless-python-requirements
